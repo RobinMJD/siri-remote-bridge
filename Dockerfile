@@ -8,7 +8,7 @@ WORKDIR /src
 RUN tar -xzf /tmp/receiver.tar.gz --strip-components=1 -C /src
 RUN cargo build --locked --release -j 2
 
-FROM debian:trixie-slim@sha256:a72b4433de1cf7d6bae0c4cee74d0547f58601a643b3375f070c51600d63b6b2 AS bluez
+FROM debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0 AS bluez
 RUN apt-get update && apt-get upgrade -y && apt-get install -y --no-install-recommends bluez dbus python3 python3-dbus \
     && rm -rf /var/lib/apt/lists/* \
     && useradd --uid 65532 --no-create-home --shell /usr/sbin/nologin receiver
@@ -18,7 +18,7 @@ COPY bluez-entrypoint.sh /usr/local/bin/bluez-entrypoint
 ENV DBUS_SYSTEM_BUS_ADDRESS=unix:path=/run/siri-test/system_bus_socket
 ENTRYPOINT ["/bin/sh", "/usr/local/bin/bluez-entrypoint"]
 
-FROM debian:trixie-slim@sha256:a72b4433de1cf7d6bae0c4cee74d0547f58601a643b3375f070c51600d63b6b2 AS relay
+FROM debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0 AS relay
 RUN apt-get update && apt-get upgrade -y && apt-get install -y --no-install-recommends \
     libdbus-1-3 libpipewire-0.3-0 libopus0 python3 python3-dbus \
     && rm -rf /var/lib/apt/lists/*
