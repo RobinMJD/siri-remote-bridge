@@ -1,4 +1,4 @@
-FROM rust:1-trixie@sha256:0b0ea86881537b3f645aace7e8e39556289f8787db057317c8d4978548213b9e AS build
+FROM rust:1-trixie@sha256:6b610a3d7898d4531aee71ec90b7ac072f128c323e5719af8ff8a97fd1fbe663 AS build
 RUN apt-get update && apt-get upgrade -y && apt-get install -y --no-install-recommends \
     pkg-config libdbus-1-dev libpipewire-0.3-dev libclang-dev libopus-dev \
     && rm -rf /var/lib/apt/lists/*
